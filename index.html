@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достопримечательности Таджикистана</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #27ae60;
+            --dark-green: #1e8449;
+            --light-green: #ebf5fb;
+            --bg-white: #ffffff;
+            --text-dark: #2d3436;
+            --text-light: #fdfdfd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-green);
+            color: var(--text-dark);
+        }
+
+        header {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.2);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .lang-select {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid var(--bg-white);
+            background: transparent;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-select:hover {
+            background: var(--bg-white);
+            color: var(--primary-green);
+        }
+
+        .lang-select option {
+            color: var(--text-dark);
+        }
+
+        .hero {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 70, 0, 0.5), rgba(0, 70, 0, 0.5)), url('https://images.unsplash.com/photo-1620241608701-94ef138f166e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            border-bottom: 5px solid var(--primary-green);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-green);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(39, 174, 96, 0.1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(39, 174, 96, 0.2);
+            border-color: var(--primary-green);
+        }
+
+        .card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark-green);
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* Стиль новой кнопки */
+        .card-btn {
+            align-self: flex-start;
+            padding: 10px 25px;
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: auto;
+        }
+
+        .card-btn:hover {
+            background-color: var(--dark-green);
+        }
+
+        footer {
+            background-color: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" data-i18n="logo">Таджикистан</div>
+        <select class="lang-select" id="langSwitch" onchange="changeLanguage()">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+            <option value="tg">Тоҷикӣ</option>
+        </select>
+    </header>
+
+    <div class="hero">
+        <h1 data-i18n="hero_title">Добро пожаловать в Таджикистан</h1>
+        <p data-i18n="hero_subtitle">Откройте для себя край величественных гор, кристально чистых озер и древней истории.</p>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title" data-i18n="section_title">Популярные места</h2>
+        <div class="grid">
+            
+            <div class="card" onclick="openDetail(0)">
+                <img src="iskanderkul.jpg" alt="Искандеркуль">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place1_title">Озеро Искандеркуль</h3>
+                    <p class="card-desc" data-i18n="place1_desc">Жемчужина Фанских гор, названная в честь Александра Македонского. Это горное озеро потрясает своим бирюзовым цветом.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(1)">
+                <img src="PamirTrakt.jpg" alt="Памирский тракт">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place2_title">Памирский тракт</h3>
+                    <p class="card-desc" data-i18n="place2_desc">Одна из самых высокогорных автомобильных дорог в мире. Путешествие по тракту дарит незабываемые виды на суровые пики.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(2)">
+                <img src="Taj.jpg" alt="Фанские горы">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place3_title">Фанские горы</h3>
+                    <p class="card-desc" data-i18n="place3_desc">Мекка для альпинистов и любителей треккинга. Известны своими живописными перевалами и каскадами озер.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(3)">
+                <img src="GissarCastle.jpg" alt="Гиссарская крепость">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place4_title">Гиссарская крепость</h3>
+                    <p class="card-desc" data-i18n="place4_desc">Остатки дворца бека, расположенные недалеко от Душанбе. Главный исторический символ страны.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(4)">
+                <img src="KohiNavruz.jpg" alt="Кохи Навруз">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place5_title">Кохи Навруз</h3>
+                    <p class="card-desc" data-i18n="place5_desc">Один из самых величественных дворцов современности, украшенный уникальной резьбой по дереву.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(5)">
+                <img src="Nurek.jpg" alt="Нурекское водохранилище">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place6_title">Нурекское водохранилище</h3>
+                    <p class="card-desc" data-i18n="place6_desc">Огромный водоем с потрясающей ярко-синей водой, образованный высочайшей в мире плотиной.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+            <div class="card" onclick="openDetail(8)">
+                <img src="NationalMuseum.jpg" alt="Национальный музей">
+                <div class="card-content">
+                    <h3 class="card-title" data-i18n="place9_title">Национальный музей</h3>
+                    <p class="card-desc" data-i18n="place9_desc">Современное здание, хранящее богатое культурное наследие таджикского народа.</p>
+                    <button class="card-btn" data-i18n="btn_more">Подробнее</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p data-i18n="footer_text">© 2026 Красоты Таджикистана. Все права защищены.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            ru: {
+                logo: "Таджикистан",
+                hero_title: "Добро пожаловать в Таджикистан",
+                hero_subtitle: "Откройте для себя край величественных гор, кристально чистых озер и древней истории.",
+                section_title: "Популярные места",
+                btn_more: "Подробнее",
+                place1_title: "Озеро Искандеркуль",
+                place1_desc: "Жемчужина Фанских гор, названная в честь Александра Македонского. Это горное озеро потрясает своим бирюзовым цветом.",
+                place2_title: "Памирский тракт",
+                place2_desc: "Одна из самых высокогорных автомобильных дорог в мире. Путешествие по тракту дарит незабываемые виды на суровые пики.",
+                place3_title: "Фанские горы",
+                place3_desc: "Мекка для альпинистов и любителей треккинга. Известны своими живописными перевалами и каскадами озер.",
+                place4_title: "Гиссарская крепость",
+                place4_desc: "Остатки дворца бека, расположенные недалеко от Душанбе. Главный исторический символ страны.",
+                place5_title: "Кохи Навруз",
+                place5_desc: "Один из самых величественных дворцов современности, украшенный уникальной резьбой по дереву.",
+                place6_title: "Нурекское водохранилище",
+                place6_desc: "Огромный водоем с потрясающей ярко-синей водой, образованный высочайшей в мире плотиной.",
+                place7_title: "Памятник Исмоилу Сомони",
+                place7_desc: "Величественный монумент основателю первого таджикского государства в центре Душанбе.",
+                place8_title: "Дворец Арбоб (Худжанд)",
+                place8_desc: "Культурный комплекс, где принимались важнейшие исторические решения новейшей истории.",
+                place9_title: "Национальный музей",
+                place9_desc: "Современное здание, хранящее богатое культурное наследие таджикского народа.",
+                footer_text: "© 2026 Красоты Таджикистана. Все права защищены."
+            },
+            en: {
+                logo: "Tajikistan",
+                hero_title: "Welcome to Tajikistan",
+                hero_subtitle: "Discover a land of majestic mountains, crystal clear lakes, and ancient history.",
+                section_title: "Popular Destinations",
+                btn_more: "Read More",
+                place1_title: "Iskanderkul Lake",
+                place1_desc: "The pearl of the Fann Mountains, named after Alexander the Great. Known for its turquoise water.",
+                place2_title: "Pamir Highway",
+                place2_desc: "One of the highest altitude roads in the world. Offers unforgettable views of rugged peaks.",
+                place3_title: "Fann Mountains",
+                place3_desc: "A mecca for climbers and trekking enthusiasts. Famous for picturesque passes and lakes.",
+                place4_title: "Hisor Fortress",
+                place4_desc: "The remains of the Bek's palace near Dushanbe. One of the main historical symbols.",
+                place5_title: "Koh-i-Navruz",
+                place5_desc: "One of the most magnificent modern palaces, decorated with unique wood carving.",
+                place6_title: "Nurek Reservoir",
+                place6_desc: "A huge reservoir with stunning bright blue water, formed by the world's highest dam.",
+                place7_title: "Ismoil Somoni Monument",
+                place7_desc: "A majestic monument to the founder of the first Tajik state in the heart of Dushanbe.",
+                place8_title: "Arbob Palace (Khujand)",
+                place8_desc: "A cultural complex where crucial decisions in the modern history were made.",
+                place9_title: "National Museum",
+                place9_desc: "A modern building preserving the rich cultural heritage of the Tajik people.",
+                footer_text: "© 2026 Beauties of Tajikistan. All rights reserved."
+            },
+            tg: {
+                logo: "Тоҷикистон",
+                hero_title: "Хуш омадед ба Тоҷикистон",
+                hero_subtitle: "Сарзамини кӯҳҳои боҳашамат, кӯлҳои соф ва таърихи бостониро кашф кунед.",
+                section_title: "Ҷойҳои машҳур",
+                btn_more: "Муфассал",
+                place1_title: "Кӯли Искандаркӯл",
+                place1_desc: "Марвориди кӯҳҳои Фан, ки ба шарафи Искандари Мақдунӣ номгузорӣ шудааст. Бо оби фирӯзияш машҳур аст.",
+                place2_title: "Шоҳроҳи Помир",
+                place2_desc: "Яке аз баландтарин роҳҳои мошингарди ҷаҳон. Манзараҳои фаромӯшнашавандаи қуллаҳоро пешкаш мекунад.",
+                place3_title: "Кӯҳҳои Фан",
+                place3_desc: "Макони дӯстдорони кӯҳнавардӣ. Бо ағбаҳои зебоманзар ва кӯлҳои рангоранг машҳуранд.",
+                place4_title: "Қалъаи Ҳисор",
+                place4_desc: "Боқимондаҳои қасри бек дар наздикии Душанбе. Рамзи асосии таърихии кишвар мебошад.",
+                place5_title: "Кохи Наврӯз",
+                place5_desc: "Яке аз қасрҳои боҳашамати муосир, ки бо кандакории нодири рӯи чӯб оро дода шудааст.",
+                place6_title: "Обанбори Норак",
+                place6_desc: "Обанбори азим бо оби кабуди дурахшон, ки бо баландтарин сарбанди ҷаҳон сохта шудааст.",
+                place7_title: "Муҷассамаи Исмоили Сомонӣ",
+                place7_desc: "Муҷассамаи боҳашамати асосгузори аввалин давлати тоҷикон дар маркази Душанбе.",
+                place8_title: "Қасри Арбоб (Хуҷанд)",
+                place8_desc: "Маҷмааи фарҳангӣ, ки дар он қарорҳои муҳимтарини таърихи навини кишвар қабул шудаанд.",
+                place9_title: "Осорхонаи миллӣ",
+                place9_desc: "Бинои муосир, ки мероси бойи фарҳангии халқи тоҷикро нигоҳ медорад.",
+                footer_text: "© 2026 Зебоиҳои Тоҷикистон. Ҳамаи ҳуқуқҳо маҳфузанд."
+            }
+        };
+
+        const infoLinks = {
+            ru: [
+                "https://ru.wikipedia.org/wiki/Искандеркуль",
+                "https://ru.wikipedia.org/wiki/Памирский_тракт",
+                "https://ru.wikipedia.org/wiki/Фанские_горы",
+                "https://ru.wikipedia.org/wiki/Гиссарская_крепость",
+                "https://ru.wikipedia.org/wiki/Кохи_Навруз",
+                "https://ru.wikipedia.org/wiki/Нурекское_водохранилище",
+                "https://ru.wikipedia.org/wiki/Памятник_Исмаилу_Самани_(Душанбе)",
+                "https://ru.wikipedia.org/wiki/Дворец_Арбоб",
+                "https://ru.wikipedia.org/wiki/Национальный_музей_Таджикистана"
+            ],
+            en: [
+                "https://en.wikipedia.org/wiki/Iskanderkul",
+                "https://en.wikipedia.org/wiki/Pamir_Highway",
+                "https://en.wikipedia.org/wiki/Fann_Mountains",
+                "https://en.wikipedia.org/wiki/Hisor_Fortress",
+                "https://en.wikipedia.org/wiki/Koh-i-Navruz",
+                "https://en.wikipedia.org/wiki/Nurek_Dam",
+                "https://en.wikipedia.org/wiki/Ismoil_Somoni_Monument,_Dushanbe",
+                "https://en.wikipedia.org/wiki/Arbob_Palace",
+                "https://en.wikipedia.org/wiki/National_Museum_of_Tajikistan"
+            ],
+            tg: [
+                "https://tg.wikipedia.org/wiki/Искандаркӯл",
+                "https://tg.wikipedia.org/wiki/Шоҳроҳи_Помир",
+                "https://tg.wikipedia.org/wiki/Кӯҳҳои_Фан",
+                "https://tg.wikipedia.org/wiki/Қалъаи_Ҳисор",
+                "https://tg.wikipedia.org/wiki/Кохи_Наврӯз",
+                "https://tg.wikipedia.org/wiki/Нерӯгоҳи_барқи_обии_Норак",
+                "https://tg.wikipedia.org/wiki/Муҷассамаи_Исмоили_Сомонӣ_(Душанбе)",
+                "https://tg.wikipedia.org/wiki/Қасри_Арбоб",
+                "https://tg.wikipedia.org/wiki/Осорхонаи_миллии_Тоҷикистон"
+            ]
+        };
+
+        function changeLanguage() {
+            const lang = document.getElementById("langSwitch").value;
+            const elements = document.querySelectorAll("[data-i18n]");
+            elements.forEach(element => {
+                const key = element.getAttribute("data-i18n");
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        function openDetail(index) {
+            const lang = document.getElementById("langSwitch").value;
+            const url = infoLinks[lang][index];
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
